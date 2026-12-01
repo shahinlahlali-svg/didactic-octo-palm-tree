@@ -1,0 +1,135 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 6%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 6%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 91% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 5% 96%;
+    --muted-foreground: 240 4% 44%;
+    --accent: 262 40% 96%;
+    --accent-foreground: 262 60% 30%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 60% 36%;
+    --success-foreground: 0 0% 100%;
+    --border: 240 6% 90%;
+    --input: 240 6% 88%;
+    --ring: 262 83% 58%;
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 240 14% 3.5%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 5.5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 6%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 262 88% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 95% 63%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 240 6% 10%;
+    --muted-foreground: 240 5% 65%;
+    --accent: 240 8% 12%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 74% 57%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 70% 45%;
+    --success-foreground: 240 10% 4%;
+    --border: 240 7% 14%;
+    --input: 240 7% 16%;
+    --ring: 262 88% 64%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "ss01", "cv11";
+    background-image:
+      radial-gradient(1000px 520px at 12% -12%, hsl(var(--primary) / 0.16), transparent 65%),
+      radial-gradient(900px 520px at 100% 0%, hsl(217 95% 60% / 0.12), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.32);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.25);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-white/5 bg-card/60 backdrop-blur-xl;
+  }
+
+  .dark .glass {
+    background: linear-gradient(160deg, hsl(240 10% 8% / 0.78), hsl(240 12% 4% / 0.72));
+    border-color: hsl(0 0% 100% / 0.06);
+  }
+
+  .panel {
+    @apply rounded-2xl border border-border/80 bg-card/70 shadow-soft backdrop-blur-xl;
+  }
+
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  .hover-lift {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-glow;
+  }
+
+  .brand-mark {
+    background: linear-gradient(145deg, #8b5cf6, #3b82f6);
+    box-shadow: 0 0 30px -8px rgba(139, 92, 246, 0.9);
+  }
+
+  .grid-lines {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black, transparent 75%);
+  }
+}
